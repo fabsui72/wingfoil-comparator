@@ -3576,23 +3576,6 @@
     "symmetry": 0.988
    }
   },
-  "gong-foil-stab-fluid-h-fg": {
-   "front": {
-    "src": "https://cdn.shopify.com/s/files/1/0791/5975/5071/files/1500-25-FOIL-STABS-PERF_SERIES-FIBERGLASS-FLUID_H-M-35-GONGFOIL-FOCUS-00_57350c39-3a23-4698-b740-df60e5ddb105.jpg",
-    "bbox": [
-     0.05,
-     0.465,
-     0.95,
-     0.535
-    ],
-    "wing": [
-     0.4767,
-     0.4917
-    ],
-    "aspect": 1.0,
-    "symmetry": 0.95
-   }
-  },
   "gong-foil-stab-x-over": {
    "front": {
     "src": "https://cdn.shopify.com/s/files/1/0791/5975/5071/files/1500-25-FOIL-STABS-PERF_SERIES-FIBERGLASS-X-OVER-L_40-GONGFOIL-FOCUS-00.jpg",
