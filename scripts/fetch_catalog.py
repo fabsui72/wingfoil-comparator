@@ -27,6 +27,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -38,12 +39,25 @@ PAGE_LIMIT = 250
 CATEGORIES = ("board", "frontwing", "stab", "wing")
 
 
-def http_get(url: str, retries: int = 3) -> bytes:
+def http_get(url: str, retries: int = 6) -> bytes:
+    """GET avec nouvelles tentatives. Sur « 429 Too Many Requests » (limite de la boutique),
+    attend le délai indiqué par Retry-After, ou 15 s, 30 s, 60 s… (au plus 2 min)."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return resp.read()
+        except urllib.error.HTTPError as err:
+            if attempt == retries - 1 or (err.code != 429 and err.code < 500):
+                raise
+            if err.code == 429:
+                retry_after = (err.headers or {}).get("Retry-After", "")
+                wait = float(retry_after) if retry_after.replace(".", "", 1).isdigit() else 15 * 2 ** attempt
+                wait = min(wait, 120)
+                print(f"  429 (limite de requêtes) : nouvelle tentative dans {wait:.0f} s", file=sys.stderr)
+            else:
+                wait = 2 ** attempt
+            time.sleep(wait)
         except OSError:
             if attempt == retries - 1:
                 raise
@@ -272,7 +286,7 @@ def main(argv: list[str]) -> int:
             item.update(page)
             item.update(classify_level(page["siteCategories"], brand))
             del item["siteCategories"]
-            time.sleep(0.2)  # rester poli avec le serveur
+            time.sleep(0.5)  # rester poli avec le serveur
 
     out_dir = DATA / brand["id"]
     out_dir.mkdir(parents=True, exist_ok=True)
