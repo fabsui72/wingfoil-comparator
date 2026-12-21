@@ -58,6 +58,8 @@ npm test     # Node ≥ 20 (node:test) + Python 3 (unittest), aucune dépendance
 
 Les tests vérifient notamment que chaque silhouette dessinée respecte les cotes publiées (longueur, largeur max, largeurs à 1 pied) et que la forme de chaque aile retrouve la surface officielle.
 
+`node scripts/check_specs.mjs` liste les tailles vendues sans dimensions (par ex. une nouvelle taille dont le tableau n'est pas encore recopié). Dans l'action GitHub, chacune devient un avertissement : la publication hebdomadaire continue avec les nouveaux prix, et la taille reste simplement non dessinable jusqu'à l'ajout de ses cotes.
+
 ## Structure
 
 ```
@@ -137,7 +139,7 @@ python3 scripts/extract_board_outlines.py gong --debug /tmp/controle
 1. Ouvrir l'URL du tableau de tailles (champ `sizeCharts` du produit dans `catalog.json`).
 2. Ajouter un modèle dans `specs.json > models`, avec les **mêmes libellés de taille** que le catalogue (`"5'4"`, `"M"`…).
 3. Relier le ou les produits dans `specs.json > products` (`"<handle>": "<clé du modèle>"`). Plusieurs produits peuvent pointer vers le même modèle (ex. versions Perf et Team d'une aile, si les cotes sont identiques).
-4. Lancer `npm test`.
+4. Lancer `node scripts/check_specs.mjs` puis `npm test`.
 
 Champs : voir [docs/ajouter-une-marque.md](docs/ajouter-une-marque.md#4-saisir-les-dimensions-specsjson).
 

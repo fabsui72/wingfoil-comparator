@@ -2990,6 +2990,14 @@
    "sourceChart": "https://cdn.gong-galaxy.com/products/2410-26-FOIL-FRONT_WINGS-SIZE_CHART-YPRA_RACE-GONGFOIL.webp",
    "sizes": [
     {
+     "size": "420 cm²",
+     "spanCm": 66,
+     "chordMm": 94,
+     "thicknessMm": 11.3,
+     "aspectRatio": 10.4,
+     "areaCm2": 420
+    },
+    {
      "size": "480 cm²",
      "spanCm": 71,
      "chordMm": 101,
@@ -3836,6 +3844,15 @@
    "category": "stab",
    "sourceChart": "https://cdn.gong-galaxy.com/products/2410-26-FOIL-STABS-PRO_TEAM_SERIES-V3-ATMO-SIZE_CHART-YPRA_RACE-GONGFOIL.webp",
    "sizes": [
+    {
+     "size": "120 cm²",
+     "spanCm": 33,
+     "chordMm": 50.2,
+     "thicknessMm": 5.9,
+     "aspectRatio": 9.1,
+     "areaCm2": 120,
+     "fuselageLengthCm": 34
+    },
     {
      "size": "135 cm²",
      "spanCm": 34.9,
@@ -7842,6 +7859,15 @@
    "category": "stab",
    "sourceChart": "https://cdn.gong-galaxy.com/products/2410-26-FOIL-STABS-PRO_TEAM_SERIES-V3-ATMO-SIZE_CHART-YPRA_RACE_SHORT-GONGFOIL.webp",
    "sizes": [
+    {
+     "size": "120 cm²",
+     "spanCm": 33,
+     "chordMm": 50.2,
+     "thicknessMm": 5.9,
+     "aspectRatio": 9.1,
+     "areaCm2": 120,
+     "fuselageLengthCm": 31
+    },
     {
      "size": "135 cm²",
      "spanCm": 34.9,
